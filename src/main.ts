@@ -1,13 +1,17 @@
 import './style.css';
 
-console.log(document.querySelector('#drop_area'));
-
 document.querySelector('#drop_area')?.addEventListener('dragover', e => {
   e.preventDefault();
-  console.log('Drag over.');
 });
 
-document.querySelector('#drop_area')?.addEventListener('drop', e => {
+const dropArea = document.querySelector<HTMLElement>('#drop_area');
+
+dropArea?.addEventListener<'drop'>('drop',(e) => {
   e.preventDefault();
-  console.log('Dropped.');
+
+  if (e.dataTransfer?.files) {
+    for(const file of e.dataTransfer.files) {
+      console.log(file);
+    }
+  }
 });
